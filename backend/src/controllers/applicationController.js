@@ -27,7 +27,19 @@ export const createApplication = async (req, res) => {
 
 export const getApplications = async (req, res) => {
     try {
-        const applications = await Application.find({ user: req.user._id }).sort({ createdAt: -1 });
+        const { status, search } = req.query;
+        const query = { user: req.user._id };
+        if (status && status !== 'All') {
+            query.status = status;
+        }
+        if (search) {
+            query.$or = [
+                { company: { $regex: search, $options: 'i' } },
+                { position: { $regex: search, $options: 'i' } }
+            ]
+        }
+        const applications = await Application.find(query).sort({ createdAt: -1 });
+
         return res.status(200).json(applications);
     } catch (error) {
         res.status(500).json({ message: error.message })

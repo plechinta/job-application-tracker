@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha \"test/**/*.test.js\" --exit"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +20,9 @@
     "mongoose": "^9.13.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }
